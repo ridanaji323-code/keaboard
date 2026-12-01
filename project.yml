@@ -1,0 +1,50 @@
+name: RGBKeyboard
+options:
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+targets:
+  RGBKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    info:
+      path: Config/App-Info.plist
+      properties:
+        CFBundleDisplayName: RGB Keyboard
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rgbkb.app
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - target: KeyboardExt
+  KeyboardExt:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Keyboard
+    info:
+      path: Config/Keyboard-Info.plist
+      properties:
+        CFBundleDisplayName: RGB Keyboard
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrimaryLanguage: fr-FR
+            RequestsOpenAccess: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rgbkb.app.keyboard
+        TARGETED_DEVICE_FAMILY: "1"
